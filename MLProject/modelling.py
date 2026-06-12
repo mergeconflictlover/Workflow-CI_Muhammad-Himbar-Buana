@@ -15,7 +15,7 @@ def train_baseline(random_state, n_estimators):
     is_mlflow_run = "MLFLOW_RUN_ID" in os.environ
     
     if not is_mlflow_run:
-        mlflow.set_experiment("Telco Churn Prediction - Himbar")
+        mlflow.set_experiment("Telco Churn Prediction - himbarbuana")
         mlflow.start_run(run_name="RandomForest_CI_Retrain")
     
     # Enable autolog
