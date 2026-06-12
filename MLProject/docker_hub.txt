@@ -1,1 +1,1 @@
-https://hub.docker.com/r/mergeconflictlover/telco-churn-model
+https://hub.docker.com/r/himbarbuana/telco-churn-model
