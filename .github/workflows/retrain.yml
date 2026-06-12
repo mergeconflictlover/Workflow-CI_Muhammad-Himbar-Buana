@@ -40,7 +40,7 @@ jobs:
           export MLFLOW_TRACKING_PASSWORD=$DAGSHUB_TOKEN
           export MLFLOW_TRACKING_URI="https://dagshub.com/$DAGSHUB_OWNER/$DAGSHUB_REPO.mlruns"
         fi
-        mlflow run MLProject --no-conda -P random_state=42 -P n_estimators=120
+        mlflow run MLProject --env-manager=local -P random_state=42 -P n_estimators=120
 
     - name: Commit and Push Model Artifacts
       run: |
