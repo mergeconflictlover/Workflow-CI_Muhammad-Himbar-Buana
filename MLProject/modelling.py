@@ -42,6 +42,12 @@ def train_baseline(random_state, n_estimators):
         model = RandomForestClassifier(random_state=random_state, n_estimators=n_estimators)
         model.fit(X_train, y_train)
         
+        # Save model locally to 'model' directory so mlflow models build-docker can find it
+        import shutil
+        if os.path.exists("model"):
+            shutil.rmtree("model")
+        mlflow.sklearn.save_model(model, "model")
+        
         # Evaluasi
         y_pred = model.predict(X_test)
         acc = accuracy_score(y_test, y_pred)
